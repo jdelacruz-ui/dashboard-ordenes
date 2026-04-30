@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header animate-fade-in">
+            <h1>📊 Panel de Órdenes 2026</h1>
+            <div class="controls">
+                <select id="monthSelector" class="month-select">
+                    <option value="Enero">Enero</option>
+                    <option value="Febrero">Febrero</option>
+                    <option value="Marzo">Marzo</option>
+                    <option value="Abril">Abril</option>
+                    <option value="Mayo">Mayo</option>
+                    <option value="Junio">Junio</option>
+                    <option value="Julio">Julio</option>
+                    <option value="Agosto">Agosto</option>
+                    <option value="Septiembre">Septiembre</option>
+                    <option value="Octubre">Octubre</option>
+                    <option value="Noviembre">Noviembre</option>
+                    <option value="Diciembre">Diciembre</option>
+                </select>
+                <button id="refreshBtn" class="btn-refresh">🔄 Actualizar</button>
+                <button id="yearBtn" class="btn-refresh">📅 Ver Todo el Año</button>
+            </div>
+        </header>
+
+        <div class="stats-cards animate-slide-up">
+            <div class="card">
+                <h3>Total Órdenes</h3>
+                <p id="totalOrders" class="stat-number">0</p>
+            </div>
+            <div class="card">
+                <h3>Completadas</h3>
+                <p id="completedOrders" class="stat-number">0</p>
+            </div>
+            <div class="card">
+                <h3>En Proceso</h3>
+                <p id="inProgressOrders" class="stat-number">0</p>
+            </div>
+            <div class="card">
+                <h3>Prioridad Alta</h3>
+                <p id="highPriority" class="stat-number">0</p>
+            </div>
+        </div>
+
+        <div class="charts-section animate-slide-up">
+            <div class="chart-container">
+                <canvas id="statusChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="typeChart"></canvas>
+            </div>
+        </div>
+
+        <div class="table-section animate-slide-up">
+            <div class="table-header">
+                <h2>📋 Lista de Órdenes</h2>
+                <input type="text" id="searchInput" placeholder="🔍 Buscar orden..." class="search-input">
+            </div>
+            <div class="table-wrapper">
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Prioridad</th>
+                            <th>Tipo</th>
+                            <th>Orden</th>
+                            <th>Sets</th>
+                            <th>Piezas</th>
+                            <th>AP</th>
+                            <th>QC</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody">
+                    </tbody>
+                </table>
+            </div>
+            <div id="loading" class="loading hidden">Cargando datos...</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
